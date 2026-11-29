@@ -1,47 +1,58 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 public class SceneZone : MonoBehaviour
 {
-    public GameObject prompt;
-    public string Main;
-
+    public GameObject prompt;       // PRESS E 글자
+    public string Main;        // 넘어갈 씬 이름
+    public Transform door;          // 문의 경첩. 비워 두면 문 없이 넘어감
+    public float openAngle = 90f;   // 열리는 각도. 음수면 반대로 열림
+    public AudioSource openSound;   // 문 여는 소리. 비워 두면 소리 없음
     private bool playerNear;
+    private bool opening;
+    private float angle;
+
+    private void Start()
+    {
+        MeshRenderer renderer = GetComponent<MeshRenderer>();
+
+        if (renderer != null)
+        {
+            renderer.enabled = false;
+        }
+    }
+
+
 
     private void OnTriggerEnter(Collider other)
     {
         if (!other.CompareTag("Player")) return;
-
         playerNear = true;
         prompt.SetActive(true);
-        Debug.Log("플레이어 감지됨");
     }
 
     private void OnTriggerExit(Collider other)
     {
         if (!other.CompareTag("Player")) return;
-
         playerNear = false;
         prompt.SetActive(false);
     }
-
     private void Update()
     {
-        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
+        if (playerNear && !opening && Keyboard.current.eKey.wasPressedThisFrame)
         {
-            Debug.Log("E 키 입력 감지!");
-
-            if (playerNear)
-            {
-                Debug.Log("Main 씬으로 이동!");
-                SceneManager.LoadScene(Main);
-            }
-            else
-            {
-                Debug.Log("플레이어가 구역 안에 있지 않음");
-            }
+            opening = true;
+            if (openSound != null) openSound.Play();
         }
+        if (!opening) return;
+        prompt.SetActive(false);
+        if (door != null && Mathf.Abs(angle) < Mathf.Abs(openAngle))
+        {
+            float step = openAngle * Time.deltaTime;   // 1초에 다 열림
+            door.Rotate(0f, step, 0f);
+            angle += step;
+            return;
+        }
+        SceneFader.Go(Main);
     }
 }
