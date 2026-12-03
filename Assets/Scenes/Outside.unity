@@ -726754,7 +726754,7 @@ MonoBehaviour:
   Main: Main
   door: {fileID: 431875833}
   openAngle: 90
-  openSound: {fileID: 0}
+  openSound: {fileID: 431875834}
 --- !u!1001 &1783331415
 PrefabInstance:
   m_ObjectHideFlags: 0
