@@ -1310,7 +1310,7 @@ GameObject:
   - component: {fileID: 1886740821}
   - component: {fileID: 1886740820}
   - component: {fileID: 1886740819}
-  - component: {fileID: 1886740818}
+  - component: {fileID: 1886740823}
   - component: {fileID: 1886740822}
   m_Layer: 5
   m_Name: StartButton
@@ -1339,18 +1339,6 @@ RectTransform:
   m_AnchoredPosition: {x: 248.05, y: -148.68}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1886740818
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1886740816}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8f9268da3b9c174780b671ec2c7e125, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SceneLoader
 --- !u!114 &1886740819
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1395,8 +1383,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1886740818}
-        m_TargetAssemblyTypeName: SceneLoader, Assembly-CSharp
+      - m_Target: {fileID: 1886740823}
+        m_TargetAssemblyTypeName: SceneLoader2, Assembly-CSharp
         m_MethodName: Load
         m_Mode: 1
         m_Arguments:
@@ -1459,6 +1447,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScaleUpDown
   amount: 0.05
   speed: 3
+--- !u!114 &1886740823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1886740816}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 69b87ebfd3e21bc4e8a967477a7883eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SceneLoader2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

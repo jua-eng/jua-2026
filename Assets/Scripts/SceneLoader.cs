@@ -8,6 +8,6 @@ public class SceneLoader : MonoBehaviour
 {
     public void Load()
     {
-        SceneFader.Go("Outside");
+        SceneFader.Go("Title");
     }
 }
